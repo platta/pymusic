@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 *)",
+      "Bash(cd *)",
+      "Bash(head *)",
+      "Bash(find *)",
+      "Bash(ls *)",
+      "Bash(git log *)",
+      "Bash(echo *)",
+      "Bash(sort *)",
+      "Bash(git status *)",
+      "Bash(cat *)",
+      "Bash(sed *)",
+      "Bash(python *)"
+    ]
+  },
+  "$version": 4
+}

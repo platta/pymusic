@@ -1,0 +1,7 @@
+[project]
+name = "pkmusic"
+version = "0.1.0"
+description = "Music theory types grounded in 12-TET equal temperament"
+
+[tool.pytest.ini_options]
+minversion = "7.0"
