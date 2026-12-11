@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import functools
 
+from pkmusic.theory.interval import Interval
+
 
 @functools.total_ordering
 class Semitone:
