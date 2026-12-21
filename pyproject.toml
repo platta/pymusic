@@ -5,3 +5,5 @@ description = "Music theory types grounded in 12-TET equal temperament"
 
 [tool.pytest.ini_options]
 minversion = "7.0"
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -1,1 +1,2 @@
-test: pytest -v
+test:
+	pytest -v
