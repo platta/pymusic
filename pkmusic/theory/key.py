@@ -88,7 +88,7 @@ class Key:
 
     @classmethod
     def from_str(cls, label: str) -> "Key":
-        """Parse ``"C major"``, ``"D♭ minor"``, etc.
+        """Parse ``"C major"``, ``"Db minor"``, etc.
 
         Accepts any spelling that :class:`PitchClass` recognises followed by
         a mode name (case-insensitive).
@@ -146,12 +146,7 @@ class Key:
     def scale_semitones(self) -> list[int]:
         """Semitone values of the diatonic scale relative to C."""
         base: int = self.root.semitone
-        offsets: list[int] = [0]
-        prev_semitone: int = base
-        for step in self.mode.steps:
-            prev_semitone += step
-            offsets.append(prev_semitone)
-        return [(base + o) % 12 for o in offsets[:-1]]
+        return [(base + o) % 12 for o in self.degree_offsets[:-1]]
 
     def degree(self, index: int) -> PitchClass:
         """Return pitch class of *degree* (1‑based; I = 1)."""
@@ -164,12 +159,7 @@ class Key:
         if not 1 <= index <= 7:
             raise ValueError(f"Degree must be 1–7, got {index}")
         base: int = self.root.semitone
-        offsets: list[int] = [0]
-        prev_semitone: int = base
-        for step in self.mode.steps:
-            prev_semitone += step
-            offsets.append(prev_semitone)
-        return (base + offsets[index - 1]) % 12
+        return (base + self.degree_offsets[index - 1]) % 12
 
     def __eq__(self, other: object) -> bool:
         if isinstance(other, Key):

@@ -8,10 +8,13 @@ from pkmusic.theory.pitch_class import PitchClass
 class Pitch:
     """A specific note: pitch class + octave.
 
+    Octave numbering follows ``octave = midi // 12 - 4`` (i.e. MIDI 60 is
+    ``C1``, MIDI 48 is ``C0``).
+
     Examples
-        >>> c4 = Pitch(semitone=60)  # MIDI middle C
+        >>> c4 = Pitch(semitone=60)  # MIDI 60
         >>> str(c4)
-        'C4'
+        'C1'
         >>> c4.semitone
         60
     """
@@ -53,8 +56,10 @@ class Pitch:
         return NotImplemented
 
     def __lt__(self, other: object) -> bool:
-        if isinstance(other, (int, Pitch)):
-            return self._sem < int(other)  # type: ignore[arg-type]
+        if isinstance(other, Pitch):
+            return self._sem < other._sem
+        if isinstance(other, int):
+            return self._sem < other
         return NotImplemented
 
     def __hash__(self) -> int:

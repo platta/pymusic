@@ -56,8 +56,8 @@ class ChordDegree:
 
     @property
     def roman(self) -> str:
-        """Uppercase Roman numeral (e.g. ``"V"`` for major quality, ``"v"`` for minor)."""
-        return self._degree_label.capitalize()
+        """Roman numeral for the degree, carrying a quality hint (``"V"``, ``"ii"``, ``"vii°"``)."""
+        return self._degree_label
 
     def __int__(self) -> int:
         return self.semitone

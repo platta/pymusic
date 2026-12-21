@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import functools
 
+from pkmusic.theory.interval import Interval
+
 
 @functools.total_ordering
 class Semitone:
@@ -20,10 +22,10 @@ class Semitone:
         >>> s = Semitone(7)  # a diatonic fifth from C → G is 7 semitones
         >>> int(s)
         7
-        >>> +Semitone(5)     # wrap around (C+12 = C again)
-        7
-        >>> -Semitone(1)     # backwards past C wraps to B
-        11
+        >>> Semitone(5) + 2  # wrap around the chromatic circle
+        Semitone(7)
+        >>> Semitone(1) - 2  # backwards past C wraps to B
+        Semitone(11)
     """
 
     __slots__ = ("_value",)
@@ -44,7 +46,7 @@ class Semitone:
         return self._value
 
     def __add__(self, other: object) -> "Semitone":
-        if isinstance(other, (Semitone, Interval)):
+        if isinstance(other, (Semitone, Interval, int)):
             return Semitone(self._value + int(other))  # type: ignore[arg-type]
         return NotImplemented
 
@@ -52,7 +54,7 @@ class Semitone:
         return self.__add__(other)
 
     def __sub__(self, other: object) -> "Semitone":
-        if isinstance(other, (Semitone, Interval)):
+        if isinstance(other, (Semitone, Interval, int)):
             return Semitone(self._value - int(other))  # type: ignore[arg-type]
         return NotImplemented
 
@@ -98,9 +100,9 @@ def distance_semitones(a: int | Semitone, b: int | Semitone) -> int:
 
     Examples
         >>> distance_semitones(0, 7)   # C to G
-        5
-        >>> distance_semitones(7, 0))  # G back to C
         -5
+        >>> distance_semitones(7, 0)   # G back to C
+        5
     """
     a_norm: int = int(a) % 12
     b_norm: int = int(b) % 12

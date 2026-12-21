@@ -19,25 +19,14 @@ from pkmusic.theory.interval import Interval
 def _resolve_pitch_class_from_semitone(semitone: int, parent_key: "Key") -> PitchClass:  # type: ignore[name-defined]
     """Map *semitone* to a PitchClass using the diatonic spelling of *parent_key*.
 
-    When multiple diatonic degrees share the same semitone value (possible in
-    keys with sharps/flats), pick the one with the higher scale degree so that
-    sharpened / flattened spellings map correctly.  Falls back to C‑major
-    spelling when no match exists.
+    Diatonic scales have one pitch class per semitone, so the first scale
+    degree matching *semitone* is the diatonic spelling. Falls back to the
+    default (flat-heavy) chromatic spelling when no match exists.
     """
-    matches: list[PitchClass] = []
     for pc in parent_key.scale:
         if pc.semitone == semitone:
-            # letter name (e.g. "FB" → F♭, "FCB" → F♯)
-            base_note: str = pc.name[0]         # e.g. "F" or "B"
-            suffix: str  = pc.name[1:].upper()  # e.g. "S" (sharp) or "BB" (flat)
-            matches.append(PitchClass(semitone, base_note + suffix))
-
-    if not matches:
-        fallback: PitchClass = PitchClass.from_semitone(semitone)
-        return PitchClass(semitone, fallback.name.upper())  # type: ignore[union-attr]
-
-    best: PitchClass = max(matches)                     # highest index → sharpest spelling
-    return PitchClass(semitone, best.name)
+            return pc
+    return PitchClass.from_semitone(semitone)
 
 
 # ── ChordQuality ───────────────────────────────────────────────────────────

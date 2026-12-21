@@ -23,7 +23,7 @@ class Interval:
     Raises
     ------
     ValueError
-        If *semitones* is negative or >= 12.
+        If *semitones* is negative or > 12.
         """
     
     # Registry of conventional quality intervals in semitones (within one octave)
@@ -94,7 +94,7 @@ class Interval:
     def name_human(self) -> str:  # pragma: no cover (pretty-print only — trivial test coverage)
         if self.name:
             return self.name.capitalize()
-        return f"{semitones} semitone(s)"
+        return f"{self.semitones} semitone(s)"
     
     def __add__(self, other: Interval | int) -> Interval:
         other_steps = int(other) if isinstance(other, Interval) else other
@@ -102,7 +102,7 @@ class Interval:
     
     def __sub__(self, other: Interval | int) -> Interval:
         other_steps = int(other) if isinstance(other, Interval) else other
-        return Interval(self.semitones - other_steps, name=f"__computed__{semitones}_{other_steps}")
+        return Interval(self.semitones - other_steps, name=f"__computed__{self.semitones}-{other_steps}")
     
     def __eq__(self, other: object) -> bool:
         if isinstance(other, (Interval, int)):  # type: ignore[unreachable]
