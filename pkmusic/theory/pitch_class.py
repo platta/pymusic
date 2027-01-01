@@ -23,7 +23,7 @@ _NAME_TO_DEGREE: dict[str, int] = {name.lower(): i for i, name in enumerate(_NAT
 # Accidental map for note → base semitone offset within C-major (diatonic)
 _NAME_TO_SEMITONE: dict[str, int] = {
     "c": 0, "db": 1, "b#": 1, "d": 2, "eb": 3, "d#x": 4, "e": 4,
-    "f": 5, "cb": 5, "e#": 6, "fb": 6, "gb": 7, "f#": 7, "a#": 8,
+    "f": 5, "cb": 5, "e#": 6, "fb": 6, "gb": 6, "f#": 6, "a#": 8,
     "e#b": 9, "g": 7, "ab": 10, "f##": 10, "a": 10, "bbb": 11,
 }
 
